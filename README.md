@@ -1,5 +1,7 @@
 # DeepSeek Harness 实战教程（给 JS 学习者的 TypeScript 插件开发课）
 
+> 🌐 **[在线交互版（GitHub Pages）](https://relph1119.github.io/deepseek-harness-notes/)** —— 27 课代码直接在浏览器里运行，旁边有 Node 参考输出对照。无需本地安装，打开即学。
+
 这是一套从零开始的渐进式教程，教你理解并复刻 **DeepSeek Harness** 的核心架构。你不需要预先学过 TypeScript——每一课只引入一个新概念，所有 TS 语法都在用到时现讲。
 
 ## 你将学到什么
@@ -61,6 +63,27 @@ node --import tsx/esm ../../../launcher.ts
 输出应该包含 `hello from my first plugin`。接着读该目录下的 `.md`。
 
 > 每一课的 `.md` 里都写明了预期输出。如果实际输出对不上，先检查 Node 版本和是否执行了 `pnpm install`。
+
+## 浏览器交互版与部署
+
+`docs/` 是完整的静态站点：每一课都能在浏览器里直接运行（Cordis 运行时和 Node 内置模块都有浏览器 shim），旁边还有 Node 参考输出可以对照。站点在课程内容之外加了几层导航：
+
+- **课程全景地图**：把 27 课放回"装配 → 内核 → 接缝 → 循环 → 记忆 → 外壳"六层运行时里，并给出四条学习路线、27 课速查、术语小抄和最容易混的八个概念。
+- **每课定位卡**：上一课留下什么 → 本课给你什么 → 下一课拿它做什么；外加本课对应的 DSH 真身模块。
+- **本课结构图**：把这一课的机制画成可读的节点链路（分支课会画成分支图），先看骨架再读正文。
+- **生活类比与易懵点**：恋爱 / 游戏 / 追剧三种场景轮换，把抽象机制翻译一遍；读完再看"容易懵的点"。
+- 侧栏搜索、学习进度、继续上次、键盘 `←` `→` 翻课。
+
+本地构建与预览：
+
+```bash
+pnpm install
+pnpm run build:site
+python3 -m http.server -d docs 8000
+# 打开 http://localhost:8000
+```
+
+部署到 GitHub Pages：仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**，然后推送 `master`。`.github/workflows/pages.yml` 会安装依赖、构建 `docs/` 并发布。也可以手动执行 `pnpm run build:site`，把生成的 `docs/` 提交到仓库后用"Deploy from a branch"发布。
 
 ## 目录约定
 

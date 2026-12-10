@@ -7,7 +7,8 @@
   "scripts": {
     "lesson": "node --import tsx/esm",
     "typecheck": "tsc --noEmit",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "build:site": "node tools/build-site.mjs"
   },
   "engines": {
     "node": "^22.19 || >=24"
@@ -16,10 +17,15 @@
     "@deepseek-ai/cordis": "~4.0.4",
     "@deepseek-ai/cordis-plugin-include": "~1.0.9",
     "@deepseek-ai/cordis-plugin-loader": "~1.0.5",
+    "@deepseek-ai/cosmokit": "~1.8.5",
     "@deepseek-ai/schemastery": "~3.18.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.1.1",
+    "sucrase": "^3.35.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   }
